@@ -3,674 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Isaac Blox & Rot - Loja Digital & Gestão de Estoque</title>
-    <!-- Font Awesome Icons -->
+    <title>Painel do Vendedor - Isaac Blox & Rot</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --bg-color: #0b0b12;
-            --card-bg: #141421;
-            --card-border: #252538;
-            --accent-green: #00ff66;
-            --accent-pink: #ff007f;
-            --accent-blue: #00d9ff;
-            --accent-purple: #9d4edd;
-            --text-color: #ffffff;
-            --text-dim: #a0a0b8;
-            --danger: #ff3366;
-            --warning: #ffaa00;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            user-select: none;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            padding: 20px;
-            min-height: 100vh;
-            /* IMAGEM DE FUNDO: certifique-se de nomear a foto como fundo.png na mesma pasta */
-            background-image: 
-                linear-gradient(rgba(11, 11, 18, 0.85), rgba(11, 11, 18, 0.85)),
-                url('fundo.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-repeat: no-repeat;
-        }
-
-        /* BANNER / LOGO HEADER */
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(180deg, rgba(24, 21, 40, 0.9) 0%, rgba(11, 11, 18, 0.9) 100%);
-            border-bottom: 2px solid var(--accent-pink);
-            margin-bottom: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(8px);
-        }
-
-        header::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink), var(--accent-green));
-        }
-
-        header h1 {
-            font-size: 2.8rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            background: linear-gradient(135deg, #fff 30%, var(--accent-blue) 70%, var(--accent-pink) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        header p {
-            color: var(--accent-green);
-            font-weight: 700;
-            font-size: 0.95rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        /* LAYOUT PRINCIPAL */
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 360px;
-            gap: 25px;
-        }
-
-        @media (max-width: 992px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* TÍTULOS DE SEÇÃO */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--card-border);
-        }
-
-        .section-title {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title i {
-            color: var(--accent-blue);
-        }
-
-        /* VITRINE DE PRODUTOS */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        .product-card {
-            background: rgba(20, 20, 33, 0.85);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--card-border);
-            border-radius: 14px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .product-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-purple);
-            box-shadow: 0 8px 25px rgba(157, 78, 221, 0.25);
-        }
-
-        .product-category {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--accent-blue);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
-
-        .product-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 12px;
-            line-height: 1.3;
-        }
-
-        .product-price-tag {
-            display: flex;
-            align-items: baseline;
-            gap: 5px;
-            margin-bottom: 15px;
-        }
-
-        .product-price {
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--accent-green);
-        }
-
-        .stock-badge {
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 15px;
-            width: fit-content;
-        }
-
-        .in-stock {
-            background: rgba(0, 255, 102, 0.1);
-            color: var(--accent-green);
-            border: 1px solid rgba(0, 255, 102, 0.3);
-        }
-
-        .low-stock {
-            background: rgba(255, 170, 0, 0.1);
-            color: var(--warning);
-            border: 1px solid rgba(255, 170, 0, 0.3);
-        }
-
-        .out-stock {
-            background: rgba(255, 51, 102, 0.1);
-            color: var(--danger);
-            border: 1px solid rgba(255, 51, 102, 0.3);
-        }
-
-        .btn-buy {
-            width: 100%;
-            background: linear-gradient(135deg, var(--accent-pink) 0%, #b30059 100%);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: opacity 0.2s, transform 0.1s;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .btn-buy:hover:not(:disabled) {
-            opacity: 0.9;
-            transform: scale(1.02);
-        }
-
-        .btn-buy:disabled {
-            background: #2a2a38;
-            color: #666;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        /* PAINEL DE CONTROLE DE ESTOQUE (ADMIN) */
-        .admin-panel {
-            background: rgba(20, 20, 33, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 22px;
-            height: fit-content;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            position: sticky;
-            top: 20px;
-        }
-
-        .admin-panel .section-title i {
-            color: var(--accent-pink);
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-
-        .admin-form input, .admin-form select {
-            width: 100%;
-            padding: 10px 12px;
-            background: #0d0d16;
-            border: 1px solid #2a2a3e;
-            color: #fff;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            outline: none;
-            transition: border-color 0.2s;
-            user-select: text;
-        }
-
-        .admin-form input:focus, .admin-form select:focus {
-            border-color: var(--accent-blue);
-        }
-
-        .btn-add {
-            width: 100%;
-            background: linear-gradient(135deg, var(--accent-blue) 0%, #0088cc 100%);
-            color: #000;
-            border: none;
-            padding: 12px;
-            font-weight: 800;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 5px;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            transition: opacity 0.2s;
-        }
-
-        .btn-add:hover {
-            opacity: 0.9;
-        }
-
-        .stock-control-list {
-            list-style: none;
-            max-height: 380px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-
-        .stock-control-list::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .stock-control-list::-webkit-scrollbar-thumb {
-            background: var(--card-border);
-            border-radius: 4px;
-        }
-
-        .stock-item {
-            background: #0e0e18;
-            border: 1px solid #222233;
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .stock-item-info {
-            flex-grow: 1;
-            overflow: hidden;
-        }
-
-        .stock-item-name {
-            font-size: 0.88rem;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            color: #eee;
-        }
-
-        .stock-item-details {
-            font-size: 0.78rem;
-            color: var(--text-dim);
-            margin-top: 2px;
-        }
-
-        .stock-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-qty {
-            background: #1f1f30;
-            color: #fff;
-            border: 1px solid #33334d;
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-        }
-
-        .btn-qty:hover {
-            background: var(--accent-pink);
-            border-color: var(--accent-pink);
-        }
-
-        .btn-delete {
-            background: rgba(255, 51, 102, 0.1);
-            color: var(--danger);
-            border: 1px solid rgba(255, 51, 102, 0.2);
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: 4px;
-            transition: background 0.2s;
-        }
-
-        .btn-delete:hover {
-            background: var(--danger);
-            color: white;
-        }
-
-        /* MODAL DE COMPRA */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-        }
-
-        .modal-card {
-            background: var(--card-bg);
-            border: 1px solid var(--accent-green);
-            border-radius: 16px;
-            padding: 30px;
-            max-width: 420px;
-            width: 90%;
-            text-align: center;
-            box-shadow: 0 0 30px rgba(0, 255, 102, 0.2);
-        }
-
-        .modal-icon {
-            font-size: 3rem;
-            color: var(--accent-green);
-            margin-bottom: 15px;
-        }
-
-        .modal-title {
-            font-size: 1.4rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .modal-desc {
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-            line-height: 1.4;
-        }
-
-        .btn-close-modal {
-            background: var(--accent-green);
-            color: #000;
-            border: none;
-            padding: 10px 25px;
-            border-radius: 8px;
-            font-weight: 800;
-            cursor: pointer;
-            text-transform: uppercase;
-        }
+        body { background-color: #0b0b12; color: #fff; font-family: 'Segoe UI', sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        h1 { color: #ff007f; text-align: center; margin-bottom: 20px; }
+        .card { background: #141421; border: 1px solid #252538; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 10px; }
+        label { display: block; font-size: 0.8rem; color: #a0a0b8; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 10px; background: #0d0d16; border: 1px solid #2a2a3e; color: #fff; border-radius: 6px; box-sizing: border-box; }
+        button.btn-add { width: 100%; background: #00d9ff; color: #000; border: none; padding: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+        .stock-item { background: #0e0e18; border: 1px solid #222233; border-radius: 8px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-qty { background: #1f1f30; color: #fff; border: 1px solid #33334d; width: 30px; height: 30px; border-radius: 4px; cursor: pointer; }
+        .btn-del { background: rgba(255, 51, 102, 0.2); color: #ff3366; border: none; width: 30px; height: 30px; border-radius: 4px; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <!-- CABEÇALHO COM A MARCA -->
-    <header>
-        <h1>ISAAC BLOX & ROT</h1>
-        <p><i class="fa-solid fa-bolt"></i> DIGITAL GAMING ROBLOX ACCOUNTS E BRAINROTS PELOS MENORES PREÇOS <i class="fa-solid fa-bolt"></i></p>
-    </header>
+    <h1>Painel do Vendedor</h1>
 
-    <div class="container">
-        <!-- ÁREA DA VITRINE (CLIENTE) -->
-        <div>
-            <div class="section-header">
-                <div class="section-title">
-                    <i class="fa-solid fa-store"></i> Vitrine de Produtos Digital
-                </div>
-                <span id="productCount" style="color: var(--text-dim); font-size: 0.85rem;">0 itens cadastrados</span>
+    <div class="card">
+        <h3>Cadastrar Novo Produto</h3>
+        <br>
+        <div class="form-group">
+            <label>Nome do Item/Conta</label>
+            <input type="text" id="prodName" placeholder="Ex: Conta Blox Fruits V4">
+        </div>
+        <div class="form-group">
+            <label>Categoria</label>
+            <select id="prodCategory">
+                <option value="Roblox Account">Roblox Account</option>
+                <option value="Brainrot Item">Brainrot Item</option>
+            </select>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <div class="form-group" style="flex: 1;">
+                <label>Preço (R$)</label>
+                <input type="number" id="prodPrice" step="0.01" placeholder="45.00">
             </div>
-            
-            <div class="products-grid" id="productsGrid">
-                <!-- Os cards de produtos são inseridos aqui via JavaScript -->
+            <div class="form-group" style="flex: 1;">
+                <label>Estoque</label>
+                <input type="number" id="prodQty" placeholder="5">
             </div>
         </div>
-
-        <!-- PAINEL ADMINISTRATIVO (DONO) -->
-        <div class="admin-panel">
-            <div class="section-header">
-                <div class="section-title">
-                    <i class="fa-solid fa-sliders"></i> Painel do Vendedor
-                </div>
-            </div>
-
-            <!-- FORMULÁRIO DE CADASTRO -->
-            <form class="admin-form" id="addForm" onsubmit="event.preventDefault(); addProduct();">
-                <div class="form-group">
-                    <label for="prodName">Nome do Item / Conta</label>
-                    <input type="text" id="prodName" placeholder="Ex: Conta Blox Fruits V4" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="prodCategory">Categoria</label>
-                    <select id="prodCategory">
-                        <option value="Roblox Account">Roblox Account</option>
-                        <option value="Brainrot Item">Brainrot Item</option>
-                        <option value="Digital Gear">Digital Gear</option>
-                    </select>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <div class="form-group">
-                        <label for="prodPrice">Preço (R$)</label>
-                        <input type="number" id="prodPrice" step="0.01" min="0" placeholder="45.00" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="prodQty">Estoque Inicial</label>
-                        <input type="number" id="prodQty" min="0" placeholder="5" required>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn-add">
-                    <i class="fa-solid fa-plus"></i> Adicionar Produto
-                </button>
-            </form>
-
-            <div class="section-header" style="margin-bottom: 12px;">
-                <span style="font-size: 0.9rem; font-weight: 700; color: var(--text-dim);">
-                    Controle Rápido de Estoque
-                </span>
-            </div>
-
-            <!-- LISTA DE GERENCIAMENTO -->
-            <ul class="stock-control-list" id="stockControlList">
-                <!-- Itens para edição e ajuste rápido inseridos via JS -->
-            </ul>
-        </div>
+        <button class="btn-add" onclick="addProduct()">Adicionar à Loja</button>
     </div>
 
-    <!-- MODAL DE SUCESSO DE COMPRA -->
-    <div class="modal-overlay" id="purchaseModal">
-        <div class="modal-card">
-            <i class="fa-solid fa-circle-check modal-icon"></i>
-            <div class="modal-title">Pedido Realizado!</div>
-            <div class="modal-desc" id="modalText">Sua conta/item digital foi reservado com sucesso.</div>
-            <button class="btn-close-modal" onclick="closeModal()">Continuar Comprando</button>
-        </div>
+    <div class="card">
+        <h3>Gerenciar Estoque (Tempo Real)</h3>
+        <br>
+        <div id="stockList"></div>
     </div>
+
+    <!-- Scripts do Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
     <script>
-        // LISTA INICIAL DE PRODUTOS
-        let products = [
-            { id: 1, name: "Conta Roblox (Kitsune + V4)", category: "Roblox Account", price: 45.00, stock: 4 },
-            { id: 2, name: "Brainrot Skibidi Rizz God", category: "Brainrot Item", price: 15.00, stock: 12 },
-            { id: 3, name: "Conta Stacked Blox Fruits", category: "Roblox Account", price: 120.00, stock: 1 },
-            { id: 4, name: "Pass VIP Brainrot Edition", category: "Digital Gear", price: 29.90, stock: 0 }
-        ];
+        // Substitua com os dados do seu projeto no Firebase (iguais aos da index.html)
+        const firebaseConfig = {
+            apiKey: "SUA_API_KEY_AQUI",
+            authDomain: "seu-projeto.firebaseapp.com",
+            databaseURL: "https://seu-projeto-default-rtdb.firebaseio.com",
+            projectId: "seu-projeto",
+            storageBucket: "seu-projeto.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
 
-        // RENDERIZA A VITRINE E O PAINEL DE CONTROLE
-        function render() {
-            const grid = document.getElementById('productsGrid');
-            const controlList = document.getElementById('stockControlList');
-            const productCount = document.getElementById('productCount');
-            
-            grid.innerHTML = '';
-            controlList.innerHTML = '';
-            productCount.innerText = `${products.length} itens disponíveis`;
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
 
-            products.forEach(p => {
-                let stockClass = 'in-stock';
-                let stockText = `<i class="fa-solid fa-check"></i> Estoque: ${p.stock}`;
-                
-                if (p.stock === 0) {
-                    stockClass = 'out-stock';
-                    stockText = `<i class="fa-solid fa-xmark"></i> Esgotado`;
-                } else if (p.stock <= 2) {
-                    stockClass = 'low-stock';
-                    stockText = `<i class="fa-solid fa-triangle-exclamation"></i> Restam apenas ${p.stock}`;
-                }
+        // Ouve e atualiza o painel de admin em tempo real
+        database.ref('products').on('value', (snapshot) => {
+            const data = snapshot.val();
+            const list = document.getElementById('stockList');
+            list.innerHTML = '';
 
-                grid.innerHTML += `
-                    <div class="product-card">
+            if (!data) return;
+
+            Object.keys(data).forEach(id => {
+                const p = data[id];
+                list.innerHTML += `
+                    <div class="stock-item">
                         <div>
-                            <div class="product-category">${p.category}</div>
-                            <div class="product-title">${p.name}</div>
-                            <div class="product-price-tag">
-                                <span style="font-size: 0.9rem; color: var(--accent-green); font-weight: bold;">R$</span>
-                                <span class="product-price">${p.price.toFixed(2)}</span>
-                            </div>
-                            <span class="stock-badge ${stockClass}">
-                                ${stockText}
-                            </span>
+                            <strong>${p.name}</strong><br>
+                            <small>R$ ${parseFloat(p.price).toFixed(2)} | Qtd: ${p.stock}</small>
                         </div>
-                        <button class="btn-buy" ${p.stock === 0 ? 'disabled' : ''} onclick="buyProduct(${p.id})">
-                            <i class="fa-solid fa-cart-shopping"></i> ${p.stock > 0 ? 'Comprar Agora' : 'Sem Estoque'}
-                        </button>
+                        <div>
+                            <button class="btn-qty" onclick="changeStock('${id}', ${p.stock - 1})">-</button>
+                            <button class="btn-qty" onclick="changeStock('${id}', ${p.stock + 1})">+</button>
+                            <button class="btn-del" onclick="deleteProduct('${id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
                     </div>
                 `;
-
-                controlList.innerHTML += `
-                    <li class="stock-item">
-                        <div class="stock-item-info">
-                            <div class="stock-item-name">${p.name}</div>
-                            <div class="stock-item-details">R$ ${p.price.toFixed(2)} | Qtd: <strong style="color: #fff;">${p.stock}</strong></div>
-                        </div>
-                        <div class="stock-actions">
-                            <button class="btn-qty" onclick="changeStock(${p.id}, -1)">-</button>
-                            <button class="btn-qty" onclick="changeStock(${p.id}, 1)">+</button>
-                            <button class="btn-delete" onclick="deleteProduct(${p.id})" title="Excluir Item">
-                                <i class="fa-solid fa-trash-can" style="font-size: 0.8rem;"></i>
-                            </button>
-                        </div>
-                    </li>
-                `;
             });
-        }
+        });
 
         function addProduct() {
-            const nameInput = document.getElementById('prodName');
-            const categoryInput = document.getElementById('prodCategory');
-            const priceInput = document.getElementById('prodPrice');
-            const qtyInput = document.getElementById('prodQty');
+            const name = document.getElementById('prodName').value;
+            const category = document.getElementById('prodCategory').value;
+            const price = parseFloat(document.getElementById('prodPrice').value);
+            const stock = parseInt(document.getElementById('prodQty').value);
 
-            const name = nameInput.value.trim();
-            const category = categoryInput.value;
-            const price = parseFloat(priceInput.value);
-            const qty = parseInt(qtyInput.value);
+            if (name && !isNaN(price) && !isNaN(stock)) {
+                const newRef = database.ref('products').push();
+                newRef.set({ name, category, price, stock });
 
-            if (name && !isNaN(price) && !isNaN(qty)) {
-                products.push({
-                    id: Date.now(),
-                    name: name,
-                    category: category,
-                    price: price,
-                    stock: Math.max(0, qty)
-                });
-                
-                render();
-
-                nameInput.value = '';
-                priceInput.value = '';
-                qtyInput.value = '';
-                nameInput.focus();
+                document.getElementById('prodName').value = '';
+                document.getElementById('prodPrice').value = '';
+                document.getElementById('prodQty').value = '';
             }
         }
 
-        function changeStock(id, amount) {
-            const product = products.find(p => p.id === id);
-            if (product) {
-                product.stock = Math.max(0, product.stock + amount);
-                render();
+        function changeStock(id, newQty) {
+            if (newQty >= 0) {
+                database.ref('products/' + id).update({ stock: newQty });
             }
         }
 
         function deleteProduct(id) {
-            products = products.filter(p => p.id !== id);
-            render();
+            database.ref('products/' + id).remove();
         }
-
-        function buyProduct(id) {
-            const product = products.find(p => p.id === id);
-            if (product && product.stock > 0) {
-                product.stock -= 1;
-                render();
-                
-                document.getElementById('modalText').innerText = `Você adquiriu "${product.name}" por R$ ${product.price.toFixed(2)}.`;
-                document.getElementById('purchaseModal').style.display = 'flex';
-            }
-        }
-
-        function closeModal() {
-            document.getElementById('purchaseModal').style.display = 'none';
-        }
-
-        render();
     </script>
 </body>
 </html>
